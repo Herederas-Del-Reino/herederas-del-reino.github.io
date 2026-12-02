@@ -114,11 +114,11 @@ formularios, servicios externos y los demás repositorios.
   `zonas.js` (cálculo de horas) y `ciudades.js` (países y ciudades del buscador).
 - **Datos:** salen de `assets/js/config.js`:
   - `encuentros`: Berea, Entre Amigas y Devocional, en hora de España.
-  - `relojMundial.otrosEncuentros`: Entre Valientes (Hombres de Pacto).
+  - `relojMundial.otrosEncuentros`: encuentros de otros ministerios (vacío por ahora; Entre Valientes se quitó el 1 de diciembre de 2026).
   - `relojMundial.duracionMin`: minutos de cada encuentro. Mientras sea `null` no se
     muestra «Estamos en vivo» y el calendario guarda solo la hora de inicio.
   - `relojMundial.zoom`: Zoom de cada encuentro. Sin dato, se usa `zoom.url`;
-    `null` significa que ese encuentro no tiene Zoom publicado (Entre Valientes enlaza a su sitio).
+    `null` significa que ese encuentro no tiene Zoom publicado.
 - **Cómo calcula:** con `Intl.DateTimeFormat` y zonas IANA, sin diferencias fijas con UTC.
   Busca la siguiente fecha real del encuentro en Europe/Madrid y la muestra en la zona
   elegida, con su día de la semana (avisa si allí es el día anterior o el siguiente).
