@@ -532,7 +532,9 @@
      TESTIMONIOS (solo los autorizados en config.js)
      ===================================================================== */
   const contT = $('#testimonios-contenido');
-  if (C.testimonios && C.testimonios.length) {
+  if (!contT) {
+    // La sección se quitó del inicio (1 dic 2026); este bloque queda listo por si vuelve.
+  } else if (C.testimonios && C.testimonios.length) {
     contT.innerHTML = `<div class="testimonios__grid">${C.testimonios.map((t, i) => `
       <blockquote class="testimonio vidrio revelar" data-retraso="${i % 3}">
         <p>“${esc(t.texto)}”</p><footer>— ${esc(t.nombre)}${t.pais ? ' · ' + esc(t.pais) : ''}</footer>
