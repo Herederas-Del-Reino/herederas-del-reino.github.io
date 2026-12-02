@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nuestro tiempo juntas · Herederas del Reino</title>
+<meta name="description" content="Consulta en tu país la hora exacta de Berea, Entre Amigas, el Devocional de Madrugada y Entre Valientes. El horario de verano se calcula solo.">
+<meta name="theme-color" content="#FFF6EF">
+<link rel="canonical" href="https://herederas-del-reino.github.io/modulos/nuestro-tiempo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Herederas del Reino">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Nuestro tiempo juntas · Herederas del Reino">
+<meta property="og:description" content="Un mismo corazón, diferentes lugares del mundo. Mira la hora de cada encuentro en tu país.">
+<meta property="og:url" content="https://herederas-del-reino.github.io/modulos/nuestro-tiempo/">
+<meta property="og:image" content="https://herederas-del-reino.github.io/assets/img/og-hija-del-rey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/app/iconos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap">
+<!-- Identidad visual compartida -->
+<link rel="stylesheet" href="/assets/css/sitio.css?v=25">
+<!-- Estilos propios del módulo -->
+<link rel="stylesheet" href="tiempo.css?v=1">
+<!-- App Herederas del Reino -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Herederas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/assets/app/app.css?v=3">
+<script src="/assets/app/app.js?v=3"></script>
+<script src="/assets/js/config.js?v=26" defer></script>
+<script src="zonas.js?v=1" defer></script>
+<script src="ciudades.js?v=1" defer></script>
+<script src="tiempo.js?v=1" defer></script>
+</head>
+<body class="pagina-tiempo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="t-atras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="t-corona" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 26 7 8l10 9 7-13 7 13 10-9 3 18Z"/><path d="M6 30h36"/></symbol>
+    <symbol id="t-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="t-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="t-abajo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="t-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></symbol>
+    <symbol id="t-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="t-whatsapp" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3.2C9 3.2 3.3 8.8 3.3 15.8c0 2.4.7 4.7 1.9 6.7L3.2 28.8l6.5-2c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.6 12.7-12.6S23 3.2 16 3.2Zm0 22.9c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1.2 1.2-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 10 10.2 5.4 16 5.4s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5.1c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></symbol>
+    <symbol id="t-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></symbol>
+    <symbol id="t-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="t-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="t-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="t-vivo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <!-- Íconos de los encuentros -->
+    <symbol id="t-biblia" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 8c-5-4-13-5-20-4v28c7-1 15 0 20 4 5-4 13-5 20-4V4c-7-1-15 0-20 4Z"/><path d="M24 8v28"/></symbol>
+    <symbol id="t-amanecer" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 30a14 14 0 0 1 28 0"/><path d="M4 34h40M24 6v6M8.4 13.4l4.2 4.2M39.6 13.4l-4.2 4.2M2 24h5M41 24h5"/></symbol>
+    <symbol id="t-amigas" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 36c-2-6-2-12 0-18M24 18c-6-1-10-5-10-12 5 0 8 3 10 6 2-3 5-6 10-6 0 7-4 11-10 12Z"/><path d="M24 28c-4 0-8-2-10-6M24 30c4 0 8-2 10-6"/></symbol>
+    <symbol id="t-escudo" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 3 9 8v11c0 9 6.5 15 15 18 8.5-3 15-9 15-18V8Z"/><path d="M24 12v16M18 18h12" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="np-cabecera tj-cabecera">
+  <div class="tj-cabecera__barra">
+    <a class="marca" href="/" aria-label="Herederas del Reino, ir a la página principal">
+      <img src="/assets/img/hr-insignia.webp" alt="" width="42" height="38">
+      <span>Herederas<small>del Reino</small></span>
+    </a>
+    <a class="tj-volver" href="/#encuentros"><svg aria-hidden="true"><use href="#t-atras"/></svg><span>Volver al inicio</span></a>
+  </div>
+</header>
+
+<main id="contenido" class="tj-principal">
+
+  <header class="tj-portada">
+    <svg class="tj-portada__corona" aria-hidden="true"><use href="#t-corona"/></svg>
+    <h1>Nuestro tiempo juntas</h1>
+    <span class="tj-portada__marca">Herederas del Reino</span>
+    <p>Un mismo corazón, diferentes lugares del mundo.</p>
+  </header>
+
+  <!-- Barra de ubicación y formato -->
+  <section class="tj-controles" aria-label="Tu ubicación y formato de hora">
+    <div class="tj-lugar">
+      <span class="tj-lugar__etiqueta" id="tj-lugar-etiqueta"><svg aria-hidden="true"><use href="#t-pin"/></svg>Tu país o ciudad</span>
+      <div class="tj-selector">
+        <button type="button" class="tj-selector__boton" id="tj-selector-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="tj-panel" aria-labelledby="tj-lugar-etiqueta tj-selector-valor">
+          <span id="tj-selector-valor">Detectando tu zona…</span>
+          <svg aria-hidden="true"><use href="#t-abajo"/></svg>
+        </button>
+        <div class="tj-panel" id="tj-panel" hidden>
+          <label class="tj-buscar">
+            <svg aria-hidden="true"><use href="#t-buscar"/></svg>
+            <span class="tj-oculto">Buscar país o ciudad</span>
+            <input type="search" id="tj-buscar" placeholder="Busca tu país o ciudad" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="tj-lista" aria-autocomplete="list">
+          </label>
+          <ul class="tj-lista" id="tj-lista" role="listbox" aria-label="Países y ciudades"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tj-formato" role="group" aria-label="Formato de hora">
+      <span class="tj-formato__etiqueta">Formato de hora</span>
+      <button type="button" class="tj-formato__opcion" data-formato="12" aria-pressed="true">a. m. / p. m.</button>
+      <button type="button" class="tj-formato__opcion" data-formato="24" aria-pressed="false">24 horas</button>
+    </div>
+  </section>
+
+  <div class="tj-rejilla">
+    <!-- Reloj -->
+    <section class="tj-reloj" aria-label="Hora en tu ubicación">
+      <div class="tj-analogico" aria-hidden="true">
+        <svg viewBox="0 0 240 240" class="tj-esfera">
+          <defs>
+            <radialGradient id="tj-fondo-esfera" cx="50%" cy="42%" r="62%">
+              <stop offset="0" stop-color="#FFFDF9"/><stop offset=".75" stop-color="#FFF6EF"/><stop offset="1" stop-color="#F6E3DA"/>
+            </radialGradient>
+            <linearGradient id="tj-oro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F3D98B"/><stop offset=".45" stop-color="#C79A3A"/><stop offset=".7" stop-color="#F7E3A1"/><stop offset="1" stop-color="#B8862B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="116" fill="url(#tj-oro)"/>
+          <circle cx="120" cy="120" r="108" fill="url(#tj-fondo-esfera)"/>
+          <circle cx="120" cy="120" r="103" fill="none" stroke="#D4AF37" stroke-opacity=".35"/>
+          <g id="tj-marcas"></g>
+          <g id="tj-numeros" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="600" fill="#6B4B3E" text-anchor="middle"></g>
+          <use href="#t-corona" x="109" y="150" width="22" height="15" color="#D4AF37"/>
+          <g class="tj-manecilla" id="tj-hora"><path d="M117.5 124 L119 66 Q120 61 121 66 L122.5 124 Z" fill="#6B4B3E"/></g>
+          <g class="tj-manecilla" id="tj-minuto"><path d="M118.3 126 L119.3 40 Q120 35 120.7 40 L121.7 126 Z" fill="#7A3346"/></g>
+          <g class="tj-manecilla tj-manecilla--segundo" id="tj-segundo"><path d="M119.4 138 L119.7 30 L120.3 30 L120.6 138 Z" fill="#C79A3A"/><circle cx="120" cy="138" r="4" fill="#C79A3A"/></g>
+          <circle cx="120" cy="120" r="6.5" fill="url(#tj-oro)" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="tj-digital">
+        <p class="tj-digital__hora" id="tj-digital-hora" aria-live="off">--:--:--</p>
+        <p class="tj-digital__fila"><svg aria-hidden="true"><use href="#t-calendario"/></svg><span id="tj-digital-fecha"></span></p>
+        <p class="tj-digital__fila"><svg aria-hidden="true"><use href="#t-pin"/></svg><span id="tj-digital-zona"></span></p>
+        <p class="tj-digital__nota" id="tj-digital-nota"></p>
+      </div>
+    </section>
+
+    <!-- Encuentros -->
+    <section class="tj-horarios" aria-labelledby="tj-titulo-horarios">
+      <div class="tj-horarios__cabecera">
+        <h2 id="tj-titulo-horarios"><svg aria-hidden="true"><use href="#t-calendario"/></svg>Tus horarios de encuentro</h2>
+        <span class="tj-chip"><svg aria-hidden="true"><use href="#t-info"/></svg>Horarios oficiales en hora de España (Madrid)</span>
+      </div>
+
+      <div class="tj-vivo" id="tj-vivo" hidden>
+        <span class="tj-vivo__punto" aria-hidden="true"></span>
+        <p><strong>Estamos en vivo</strong> · <span id="tj-vivo-texto"></span></p>
+        <a class="boton tj-vivo__boton" id="tj-vivo-zoom" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#t-video"/></svg>Entrar ahora</a>
+      </div>
+
+      <ul class="tj-encuentros" id="tj-encuentros"></ul>
+
+      <article class="tj-proximo" id="tj-proximo" aria-labelledby="tj-proximo-titulo">
+        <span class="tj-proximo__sello"><svg aria-hidden="true"><use href="#t-calendario"/></svg>Próximo encuentro</span>
+        <div class="tj-proximo__cuerpo">
+          <span class="tj-proximo__icono" id="tj-proximo-icono" aria-hidden="true"></span>
+          <div class="tj-proximo__texto">
+            <h3 id="tj-proximo-titulo">—</h3>
+            <p id="tj-proximo-cuando"></p>
+          </div>
+          <div class="tj-cuenta" aria-live="off">
+            <p class="tj-cuenta__titulo">Falta para el encuentro</p>
+            <div class="tj-cuenta__cajas">
+              <span><b id="tj-cd-d">0</b><small>días</small></span>
+              <span><b id="tj-cd-h">0</b><small>horas</small></span>
+              <span><b id="tj-cd-m">0</b><small>minutos</small></span>
+              <span><b id="tj-cd-s">0</b><small>segundos</small></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="tj-acciones">
+        <a class="boton boton--muro" id="tj-zoom" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#t-video"/></svg>Unirme por Zoom</a>
+        <div class="tj-calendario">
+          <button type="button" class="boton boton--claro" id="tj-cal-boton" aria-expanded="false" aria-controls="tj-cal-menu"><svg aria-hidden="true"><use href="#t-calendario"/></svg>Agregar al calendario</button>
+          <div class="tj-cal-menu" id="tj-cal-menu" hidden>
+            <a id="tj-cal-google" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <button type="button" id="tj-cal-ics">Apple, Outlook y otros (.ics)</button>
+          </div>
+        </div>
+        <button type="button" class="boton boton--claro" id="tj-compartir"><svg aria-hidden="true"><use href="#t-whatsapp"/></svg>Compartir horarios</button>
+        <button type="button" class="boton boton--claro" id="tj-copiar"><svg aria-hidden="true"><use href="#t-copiar"/></svg>Copiar</button>
+      </div>
+      <p class="tj-aviso" id="tj-aviso" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<footer class="np-pie tj-pie">
+  <p>Las horas se calculan en tu dispositivo con el horario de verano de cada país. © Herederas del Reino</p>
+</footer>
+</body>
+</html>

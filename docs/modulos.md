@@ -105,3 +105,24 @@ formularios, servicios externos y los demás repositorios.
 3. Agregar **un** acceso desde el sitio principal.
 4. Probar en móvil y escritorio, y como app instalada, sin errores de consola ni
    violaciones de CSP.
+
+## Módulo «Nuestro tiempo juntas» (reloj mundial)
+
+- **Dirección:** `https://herederas-del-reino.github.io/modulos/nuestro-tiempo/`
+- **Acceso:** «Horarios» en el menú principal y «Horarios en tu país» en el pie de página.
+- **Archivos:** `modulos/nuestro-tiempo/` → `index.html`, `tiempo.css`, `tiempo.js`,
+  `zonas.js` (cálculo de horas) y `ciudades.js` (países y ciudades del buscador).
+- **Datos:** salen de `assets/js/config.js`:
+  - `encuentros`: Berea, Entre Amigas y Devocional, en hora de España.
+  - `relojMundial.otrosEncuentros`: Entre Valientes (Hombres de Pacto).
+  - `relojMundial.duracionMin`: minutos de cada encuentro. Mientras sea `null` no se
+    muestra «Estamos en vivo» y el calendario guarda solo la hora de inicio.
+  - `relojMundial.zoom`: Zoom de cada encuentro. Sin dato, se usa `zoom.url`;
+    `null` significa que ese encuentro no tiene Zoom publicado (Entre Valientes enlaza a su sitio).
+- **Cómo calcula:** con `Intl.DateTimeFormat` y zonas IANA, sin diferencias fijas con UTC.
+  Busca la siguiente fecha real del encuentro en Europe/Madrid y la muestra en la zona
+  elegida, con su día de la semana (avisa si allí es el día anterior o el siguiente).
+- **Se guarda en el dispositivo:** la ciudad elegida (`hr-tiempo-zona`) y el formato
+  12/24 h (`hr-tiempo-formato`). Sin servicios externos ni costos.
+- **Pruebas:** `node --test herramientas/pruebas/zonas.test.cjs` (cambios de hora de
+  España, Estados Unidos y Chile; días que cambian entre países).

@@ -76,6 +76,29 @@ window.HR_CONFIG = {
   ],
   zonaHorariaBase: "Europe/Madrid",
   nombreZonaBase: "Hora España",
+
+  /* ---------- «Nuestro tiempo juntas» (modulos/nuestro-tiempo/) ----------
+     Usa los encuentros de arriba y además estos. Nada aquí se inventa:
+     - duracionMin: minutos que dura cada encuentro. Mientras sea null, no se muestra
+       «Estamos en vivo» y el calendario guarda solo la hora de inicio.
+     - zoom: enlace de cada encuentro. Si un encuentro no aparece aquí, usa el Zoom
+       general de arriba (zoom.url). null = ese encuentro no tiene Zoom publicado. */
+  relojMundial: {
+    otrosEncuentros: [
+      {
+        id: "valientes",
+        titulo: "Entre Valientes",
+        subtitulo: "Hombres de Pacto",
+        diasSemana: [2],
+        hora: "20:00",
+        icono: "escudo",
+        enlace: "https://herederas-del-reino.github.io/hombres-de-pacto/",
+        enlaceTexto: "Ver Hombres de Pacto"
+      }
+    ],
+    duracionMin: { "berea": null, "entre-amigas": null, "devocional": null, "valientes": null },
+    zoom: { "valientes": null }
+  },
   // Países de la tabla «Horarios internacionales» (zonas IANA; el horario de verano se calcula solo)
   paises: [
     { nombre: "España", zona: "Europe/Madrid", bandera: "b-esp" },
