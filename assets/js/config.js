@@ -158,7 +158,7 @@ window.HR_CONFIG = {
      la tarjeta «Activar recordatorios» no se muestra (no se ofrece algo que no funcione).
      Ejemplo: "https://yqbuevwnabpjitfypjqr.supabase.co/functions/v1/hr-push" */
   push: {
-    servidor: "",
+    servidor: "https://yqbuevwnabpjitfypjqr.supabase.co/functions/v1/hr-push",
     // Para el panel de avisos (modulos/avisos/): proyecto de Supabase y su clave pública
     // (la «publishable», hecha para estar en el navegador; nunca la secreta).
     supabase: "https://yqbuevwnabpjitfypjqr.supabase.co",
