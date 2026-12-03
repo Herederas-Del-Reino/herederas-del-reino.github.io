@@ -1,0 +1,26 @@
+.pagina-avisos { background: var(--marfil); min-height: 100vh; }
+.pagina-avisos [hidden] { display: none !important; }
+.av { width: min(100% - 32px, 820px); margin: 0 auto; padding: 18px 0 48px; }
+.av__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.av h1 { margin: 0 0 18px; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.av h2 { margin: 0 0 14px; font-size: 1.35rem; }
+.av__tarjeta { margin-bottom: 18px; padding: clamp(18px, 3vw, 26px); border-radius: 22px; background: #FFFCF9; border: 1px solid rgba(212, 175, 55, .4); box-shadow: var(--sombra-suave); }
+.av form { display: grid; gap: 14px; }
+.av label { display: grid; gap: 6px; font-weight: 500; color: var(--tinta); }
+.av label small { font-weight: 400; color: var(--texto-suave); }
+.av input:not([type="checkbox"]), .av textarea, .av select { min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(122, 51, 70, .25); background: #fff; font: 400 1rem var(--f-texto); color: var(--tinta); }
+.av fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.av legend { width: 100%; margin-bottom: 6px; font: 600 .78rem/1.3 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--vino-suave); }
+.av .av__check { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+.av .av__check input { width: 18px; height: 18px; accent-color: var(--vino); }
+.av form .boton { justify-self: start; }
+.av__cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.av__cifras li { padding: 12px 14px; border-radius: 14px; background: var(--rosa-empolvado); color: var(--vino); }
+.av__cifras b { font-size: 1.2rem; }
+.av__tabla { overflow-x: auto; }
+.av table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.av th, .av td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.av th { font: 600 .74rem/1.3 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--vino-suave); }
+.av__error { min-height: 1.2em; margin: 0; color: #9B2335; }
+.av__mensaje { min-height: 1.2em; color: var(--vino); }
+.av__nota { padding: 12px 16px; border-radius: 14px; background: #FFF4E5; color: #7A4B00; }

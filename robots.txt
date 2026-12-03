@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /modulos/avisos/
+Disallow: /servidor/
 
 Sitemap: https://herederas-del-reino.github.io/sitemap.xml
 Sitemap: https://herederas-del-reino.github.io/hombres-de-pacto/sitemap.xml

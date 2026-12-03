@@ -322,23 +322,87 @@ p { margin: 0; }
   width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 20%;
   border-radius: 200px 200px var(--radio-l) var(--radio-l); box-shadow: var(--sombra);
 }
-/* Fotos de la comunidad: se alternan con un fundido suave */
-.somos__fotos { position: relative; overflow: hidden; aspect-ratio: 4 / 3.5; background: var(--rosa-empolvado); }
-.somos__fotos img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
-  animation: somos-fundido 14s ease-in-out infinite;
+/* Fotos de la comunidad: foto principal que se alterna + tres pequeñas + galería */
+.somos__foto--familia::before { display: none; }
+.familia { position: relative; display: grid; justify-items: center; }
+.familia__marco {
+  position: relative; width: 100%; padding: 12px; border-radius: 220px 220px 38px 38px;
+  background: linear-gradient(160deg, #FFFDF9, #FBEDE8);
+  box-shadow: var(--sombra), inset 0 0 0 1.5px rgba(212, 175, 55, .65);
 }
-.somos__fotos img:nth-child(2) { animation-delay: -7s; }
-@keyframes somos-fundido {
-  0%   { opacity: 1; transform: scale(1.06); }
-  42%  { opacity: 1; }
-  50%  { opacity: 0; transform: scale(1); }
-  92%  { opacity: 0; transform: scale(1.06); }
-  100% { opacity: 1; transform: scale(1.06); }
+.familia__corona {
+  position: absolute; z-index: 3; top: -26px; left: 50%; transform: translateX(-50%);
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: #FFFBF6; color: var(--dorado); box-shadow: 0 0 0 1.5px rgba(212, 175, 55, .7), var(--sombra-suave);
+}
+.familia__corona svg { width: 30px; height: 20px; }
+.familia__principal { position: relative; overflow: hidden; aspect-ratio: 4 / 3.45; border-radius: 210px 210px 28px 28px; background: var(--rosa-empolvado); }
+.familia__principal img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.04); transition: opacity 1.4s ease, transform 7s ease-out;
+}
+.familia__principal img.activa { opacity: 1; transform: scale(1); }
+.familia__pequenas { position: relative; z-index: 2; display: flex; justify-content: center; gap: clamp(8px, 2vw, 16px); margin-top: -34px; padding: 0 4%; width: 100%; }
+.familia__pequenas img {
+  width: 31%; max-width: 150px; aspect-ratio: 4 / 4.6; object-fit: cover; border-radius: 6px;
+  border: 6px solid #fff; border-bottom-width: 14px; background: #fff;
+  box-shadow: 0 14px 26px -14px rgba(74, 51, 43, .55);
+}
+.familia__pequenas img:nth-child(1) { transform: rotate(-5deg) translateY(6px); }
+.familia__pequenas img:nth-child(2) { transform: rotate(2deg); }
+.familia__pequenas img:nth-child(3) { transform: rotate(6deg) translateY(8px); }
+.familia__pie { display: grid; justify-items: center; gap: 12px; margin-top: 22px; }
+.familia__boton svg:last-child { width: 16px; height: 16px; }
+.familia__puntos { display: flex; gap: 8px; }
+.familia__punto { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: rgba(122, 51, 70, .22); transition: background .3s, transform .3s; }
+.familia__punto[aria-current="true"] { background: var(--vino); transform: scale(1.15); }
+.familia__punto:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+/* Celular: el tamaño táctil de los puntos crece sin verse más grandes */
+@media (pointer: coarse) { .familia__puntos { gap: 0; } .familia__punto { width: 28px; height: 28px; background: none; position: relative; } .familia__punto::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: rgba(122, 51, 70, .22); } .familia__punto[aria-current="true"]::after { background: var(--vino); } }
+
+/* Galería «Nuestra familia» */
+.galeria-familia {
+  width: min(1100px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px;
+  background: var(--marfil); color: var(--tinta); box-shadow: 0 40px 90px -30px rgba(74, 51, 43, .6); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+}
+.galeria-familia::backdrop { background: rgba(58, 30, 38, .6); backdrop-filter: blur(4px); }
+html.gf-abierta { overflow: hidden; }
+.galeria-familia__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px clamp(16px, 3vw, 30px) 8px; }
+.galeria-familia__cabecera h2 { margin: 8px 0 0; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.galeria-familia__cabecera h2 em { font-weight: 500; }
+.galeria-familia__cerrar, .gf-volver, .gf-nav {
+  width: 46px; height: 46px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(122, 51, 70, .2); background: #fff; color: var(--vino);
+}
+.galeria-familia__cerrar svg, .gf-volver svg, .gf-nav svg { width: 22px; height: 22px; }
+.galeria-familia__filtros { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px clamp(16px, 3vw, 30px) 14px; }
+.gf-filtro { min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(122, 51, 70, .22); background: #fff; color: var(--vino); font: 500 .9rem/1 var(--f-texto); cursor: pointer; }
+.gf-filtro span { margin-left: 4px; color: var(--texto-suave); font-size: .78rem; }
+.gf-filtro[aria-pressed="true"] { background: linear-gradient(135deg, #6E2A3C, #9C4A5E); color: #fff; border-color: transparent; }
+.gf-filtro[aria-pressed="true"] span { color: #F8E3E8; }
+.galeria-familia__rejilla { padding: 0 clamp(16px, 3vw, 30px) 26px; columns: 3 220px; column-gap: 12px; }
+.gf-foto { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--rosa-empolvado); break-inside: avoid; box-shadow: 0 10px 24px -16px rgba(74, 51, 43, .5); }
+.gf-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.gf-foto:hover img { transform: scale(1.03); }
+.gf-foto:focus-visible, .gf-filtro:focus-visible, .galeria-familia__cerrar:focus-visible, .gf-nav:focus-visible, .gf-volver:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+.galeria-familia__visor { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 56px 64px 20px; background: rgba(36, 20, 26, .94); touch-action: pan-y; }
+.galeria-familia__visor[hidden] { display: none; }
+.galeria-familia__visor figure { margin: 0; display: grid; justify-items: center; gap: 12px; max-height: 100%; min-height: 0; }
+.galeria-familia__visor img { max-width: 100%; max-height: calc(100dvh - 150px); width: auto; height: auto; object-fit: contain; border-radius: 12px; }
+.galeria-familia__visor figcaption { color: #F8E3E8; font: italic 500 1.05rem/1.3 var(--f-marca); text-align: center; }
+.gf-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, .9); }
+.gf-nav--anterior { left: 12px; } .gf-nav--siguiente { right: 12px; }
+.gf-volver { position: absolute; top: 10px; right: 12px; background: rgba(255, 255, 255, .9); }
+@media (max-width: 600px) {
+  .galeria-familia { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .galeria-familia__rejilla { columns: 2 140px; column-gap: 8px; }
+  .gf-foto { margin-bottom: 8px; }
+  .galeria-familia__visor { padding: 56px 8px 16px; }
+  .gf-nav { top: auto; bottom: 14px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .somos__fotos img { animation: none; }
-  .somos__fotos img:nth-child(2) { opacity: 0; }
+  .familia__principal img { transition: opacity .2s linear; transform: none; }
+  .gf-foto img { transition: none; }
 }
 .somos__foto::before {
   content: ""; position: absolute; inset: -14px 14px 14px -14px; z-index: -1;
@@ -1027,4 +1091,35 @@ html.es-app .whatsapp-flotante { bottom: calc(var(--hr-barra, 64px) + env(safe-a
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-flotante, .whatsapp-flotante__texto { transition: none; }
   .whatsapp-flotante__icono::after { animation: none; }
+}
+
+/* =====================================================================
+   RECORDATORIOS (notificaciones push) — tarjeta en «Encuentros»
+   ===================================================================== */
+.recordatorios {
+  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start;
+  max-width: 760px; margin: clamp(24px, 4vw, 36px) auto 0; padding: clamp(20px, 3vw, 28px);
+  border: 1px solid rgba(212, 175, 55, .45);
+}
+.recordatorios[hidden] { display: none; }
+.recordatorios__icono { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: var(--vino); background: linear-gradient(160deg, #FBE9E4, var(--rosa-empolvado)); box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .45); }
+.recordatorios__icono svg { width: 28px; height: 28px; }
+.recordatorios h3 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+.recordatorios p { margin: 0 0 14px; color: var(--tinta); }
+.recordatorios .boton svg { width: 20px; height: 20px; }
+.recordatorios__preferencias { display: grid; gap: 12px; }
+.recordatorios__preferencias[hidden] { display: none; }
+.recordatorios fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.recordatorios legend { width: 100%; margin-bottom: 6px; font: 600 .78rem/1.3 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--vino-suave); }
+.recordatorios label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(122, 51, 70, .18); cursor: pointer; font-size: .95rem; }
+.recordatorios label:has(input:checked) { background: var(--rosa-empolvado); border-color: rgba(122, 51, 70, .35); }
+.recordatorios input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--vino); }
+.recordatorios__preferencias .boton { justify-self: start; }
+.recordatorios__estado { min-height: 1.3em; margin: 12px 0 0 !important; font-size: .92rem; }
+.recordatorios__estado--ok { color: #1F6B3E !important; }
+.recordatorios__estado--error { color: #9B2335 !important; }
+.recordatorios__estado--info { color: var(--marron) !important; }
+@media (max-width: 560px) {
+  .recordatorios { grid-template-columns: 1fr; text-align: left; }
+  .recordatorios .boton { width: 100%; }
 }

@@ -153,6 +153,42 @@ window.HR_CONFIG = {
      Ejemplo: { nombre: "Ana M.", pais: "Colombia", texto: "…" }  */
   testimonios: [],
 
+  /* ---------- Recordatorios (notificaciones push) ----------
+     servidor: dirección de la función «hr-push» en Supabase. Mientras esté vacía,
+     la tarjeta «Activar recordatorios» no se muestra (no se ofrece algo que no funcione).
+     Ejemplo: "https://yqbuevwnabpjitfypjqr.supabase.co/functions/v1/hr-push" */
+  push: {
+    servidor: "",
+    // Para el panel de avisos (modulos/avisos/): proyecto de Supabase y su clave pública
+    // (la «publishable», hecha para estar en el navegador; nunca la secreta).
+    supabase: "https://yqbuevwnabpjitfypjqr.supabase.co",
+    clavePublicaSupabase: "sb_publishable_8NIdD42jQ4tI0jfjwYqD9A_oJMuSqPH"
+  },
+
+  /* ---------- Galería «Conoce nuestra familia» (Quiénes somos) ----------
+     Fotos en assets/img/familia/ (archivo grande y su miniatura «-p»).
+     categoria: pastora | servidoras | integrantes | momentos. Una categoría sin
+     fotos no se muestra. No pongas nombres ni cargos que no estén confirmados. */
+  familia: {
+    categorias: [
+      { id: "pastora", nombre: "Pastora" },
+      { id: "servidoras", nombre: "Servidoras" },
+      { id: "integrantes", nombre: "Integrantes" },
+      { id: "momentos", nombre: "Momentos especiales" }
+    ],
+    fotos: [
+      { archivo: "celebracion", ancho: 1320, alto: 858, categoria: "momentos", texto: "Celebramos juntas como familia" },
+      { archivo: "mesa", ancho: 1165, alto: 950, categoria: "momentos", texto: "Un encuentro alrededor de la mesa" },
+      { archivo: "danza", ancho: 822, alto: 1400, categoria: "momentos", texto: "Danza en adoración" },
+      { archivo: "alabanza", ancho: 832, alto: 1400, categoria: "pastora", texto: "Alabando al Señor" },
+      { archivo: "trio-1", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "trio-2", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "retrato", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "adoracion-1", ancho: 824, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" },
+      { archivo: "adoracion-2", ancho: 883, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" }
+    ]
+  },
+
   /* ---------- Pregúntale a la Pastora ----------
      El formulario es un Google Form incrustado en consejeria/index.html.
      Estos datos completan el aviso de privacidad (consejeria/privacidad/).

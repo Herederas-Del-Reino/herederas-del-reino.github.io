@@ -113,3 +113,56 @@ async function recortar(cache) {
   const claves = await cache.keys();
   for (let i = 0; i < claves.length - MAX_RECURSOS; i++) await cache.delete(claves[i]);
 }
+
+/* ---------- Recordatorios: notificaciones push ----------
+   El servidor (función hr-push) envía { titulo, cuerpo, url, etiqueta }.
+   Mismo «tag» = la notificación se reemplaza en vez de repetirse. */
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { cuerpo: e.data ? e.data.text() : '' }; }
+  const titulo = d.titulo || 'Herederas del Reino';
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: d.cuerpo || '',
+    icon: '/assets/app/iconos/icono-192.png',
+    badge: '/assets/app/iconos/icono-192.png',
+    tag: d.etiqueta || undefined,
+    renotify: false,
+    lang: 'es',
+    data: { url: d.url || '/' },
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const destino = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin);
+  // Solo se abren direcciones del propio sitio o enlaces https (por ejemplo, Zoom)
+  if (destino.protocol !== 'https:' && destino.origin !== self.location.origin) return;
+  e.waitUntil((async () => {
+    const ventanas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (destino.origin === self.location.origin) {
+      for (const v of ventanas) {
+        if (new URL(v.url).origin === self.location.origin && 'focus' in v) {
+          await v.focus();
+          if ('navigate' in v) { try { await v.navigate(destino.href); } catch { /* otra pestaña */ } }
+          return;
+        }
+      }
+    }
+    await self.clients.openWindow(destino.href);
+  })());
+});
+
+// El navegador renovó la suscripción: se avisa al servidor para no perder los recordatorios
+self.addEventListener('pushsubscriptionchange', (e) => {
+  e.waitUntil((async () => {
+    const ajustes = await caches.open('hr-push-ajustes').then((c) => c.match('/__hr-push-ajustes')).then((r) => (r ? r.json() : null)).catch(() => null);
+    if (!ajustes || !ajustes.servidor) return;
+    const opciones = (e.oldSubscription && e.oldSubscription.options) || null;
+    const nueva = e.newSubscription || (opciones ? await self.registration.pushManager.subscribe(opciones) : null);
+    if (!nueva) return;
+    await fetch(ajustes.servidor + '/renovar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ anterior: e.oldSubscription ? e.oldSubscription.endpoint : null, suscripcion: nueva.toJSON() }),
+    });
+  })().catch(() => {}));
+});

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://yqbuevwnabpjitfypjqr.supabase.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Avisos · Panel de Herederas del Reino</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+<link rel="stylesheet" href="/assets/css/sitio.css?v=26">
+<link rel="stylesheet" href="avisos.css?v=1">
+<script src="/assets/js/config.js?v=28" defer></script>
+<script src="avisos.js?v=1" defer></script>
+</head>
+<body class="pagina-avisos">
+<main class="av">
+  <header class="av__cabecera">
+    <a class="marca" href="/"><img src="/assets/img/hr-insignia.webp" alt="" width="42" height="38"><span>Herederas<small>del Reino</small></span></a>
+    <button type="button" class="boton boton--claro" id="av-salir" hidden>Cerrar sesión</button>
+  </header>
+  <h1>Notificaciones</h1>
+  <p class="av__nota" id="av-sin-servidor" hidden>El servidor de recordatorios todavía no está configurado (config.js → push).</p>
+
+  <!-- Inicio de sesión (Supabase Auth). La contraseña la escribe solo la administradora. -->
+  <form class="av__tarjeta" id="av-entrar" hidden>
+    <h2>Entrar</h2>
+    <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="boton" type="submit">Entrar</button>
+    <p class="av__error" id="av-error-entrar" role="alert"></p>
+  </form>
+
+  <div id="av-panel" hidden>
+    <section class="av__tarjeta">
+      <h2>Estado</h2>
+      <ul class="av__cifras" id="av-cifras"></ul>
+    </section>
+
+    <section class="av__tarjeta">
+      <h2>Recordatorios automáticos</h2>
+      <form id="av-recordatorios">
+        <label class="av__check"><input type="checkbox" name="activos"> Enviar recordatorios automáticos</label>
+        <fieldset><legend>Cuánto antes</legend>
+          <label class="av__check"><input type="checkbox" name="antes" value="60"> 1 hora antes</label>
+          <label class="av__check"><input type="checkbox" name="antes" value="15"> 15 minutos antes</label>
+        </fieldset>
+        <fieldset><legend>Encuentros con recordatorio</legend><div id="av-rec-encuentros"></div></fieldset>
+        <button class="boton boton--claro" type="submit">Guardar</button>
+      </form>
+    </section>
+
+    <section class="av__tarjeta">
+      <h2>Nuevo aviso</h2>
+      <form id="av-nuevo">
+        <label>Título <small>(máx. 80)</small><input name="titulo" maxlength="80" required></label>
+        <label>Texto <small>(máx. 240)</small><textarea name="cuerpo" maxlength="240" rows="3" required></textarea></label>
+        <label>Enlace al tocarla <small>(opcional, https://… o /ruta)</small><input name="url" placeholder="/modulos/nuestro-tiempo/"></label>
+        <label>Para quién<select name="encuentro" id="av-encuentro"><option value="">Todas las que aceptan avisos especiales</option></select></label>
+        <label>Cuándo<input type="datetime-local" name="programado"><small>Vacío = enviar ahora. La hora es la de este dispositivo.</small></label>
+        <button class="boton" type="submit">Guardar aviso</button>
+        <p class="av__error" id="av-error-nuevo" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="av__tarjeta">
+      <h2>Avisos</h2>
+      <div class="av__tabla" role="region" aria-label="Avisos" tabindex="0"><table><thead><tr><th>Título</th><th>Programado</th><th>Estado</th><th>Enviados</th><th>Activo</th></tr></thead><tbody id="av-lista"></tbody></table></div>
+    </section>
+  </div>
+  <p class="av__mensaje" id="av-mensaje" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
