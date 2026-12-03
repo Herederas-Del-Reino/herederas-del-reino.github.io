@@ -1124,3 +1124,11 @@ html.es-app .whatsapp-flotante { bottom: calc(var(--hr-barra, 64px) + env(safe-a
   .recordatorios { grid-template-columns: 1fr; text-align: left; }
   .recordatorios .boton { width: 100%; }
 }
+
+/* Atajo a «Recordatorios» en la portada */
+.atajo-recordatorios { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid rgba(212, 175, 55, .5); color: var(--vino); font: 500 .95rem/1.2 var(--f-texto); text-decoration: none; box-shadow: var(--sombra-suave); }
+.atajo-recordatorios[hidden] { display: none; }
+.atajo-recordatorios svg { width: 18px; height: 18px; flex: none; }
+.atajo-recordatorios svg:first-child { color: #B8862B; }
+.atajo-recordatorios:hover { background: #fff; }
+.atajo-recordatorios:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }

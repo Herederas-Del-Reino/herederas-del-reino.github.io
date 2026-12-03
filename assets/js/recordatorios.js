@@ -28,6 +28,9 @@
   function aviso(t, tipo) { estado.textContent = t; estado.className = 'recordatorios__estado' + (tipo ? ' recordatorios__estado--' + tipo : ''); }
 
   tarjeta.hidden = false;
+  var atajo = document.getElementById('atajo-recordatorios');
+  function verAtajo(v) { if (atajo) atajo.hidden = !v; }
+  verAtajo(true);
   cajaEnc.innerHTML = encuentros.map(function (e) {
     return '<label><input type="checkbox" name="encuentro" value="' + esc(e.id) + '" checked> ' + esc(e.titulo) + '</label>';
   }).join('');
@@ -81,10 +84,11 @@
   }
 
   function mostrarActivo() {
+    verAtajo(false);
     boton.hidden = true; form.hidden = false;
     texto.textContent = 'Los recordatorios están activos en este dispositivo. Elige qué quieres recibir:';
   }
-  function mostrarInactivo() { boton.hidden = false; form.hidden = true; }
+  function mostrarInactivo() { boton.hidden = false; form.hidden = true; verAtajo(true); }
 
   /* Estado inicial */
   if (!soporta) {

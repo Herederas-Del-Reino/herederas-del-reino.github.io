@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap">
 <link rel="preload" as="image" href="assets/img/fondo-flores-1600.webp" media="(min-width: 701px)">
 <link rel="preload" as="image" href="assets/img/fondo-flores-900.webp" media="(max-width: 700px)">
-<link rel="stylesheet" href="assets/css/sitio.css?v=27">
+<link rel="stylesheet" href="assets/css/sitio.css?v=28">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,6 +157,8 @@
       <span class="orando__texto" id="orando-texto">Uniendo nuestras oraciones…</span>
       <span class="orando__nombres" id="orando-nombres" aria-hidden="true"></span>
     </a>
+    <!-- Atajo a «Recordatorios»: lo muestra recordatorios.js solo si aún no están activos en este dispositivo -->
+    <a class="atajo-recordatorios" id="atajo-recordatorios" href="#recordatorios" hidden><svg aria-hidden="true"><use href="#i-campana"/></svg>Recibe recordatorios de los encuentros<svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
   </div>
   <div class="hero__lateral">
     <aside class="consejo revelar" data-retraso="2" aria-labelledby="consejo-titulo">
@@ -339,15 +341,6 @@
       <div class="filete"></div>
     </header>
     <div class="encuentros__lista" id="lista-encuentros"><!-- generado desde config.js --></div>
-    <div class="horarios-int revelar">
-      <h3 class="horarios-int__titulo"><svg aria-hidden="true"><use href="#i-calendario"/></svg>Horarios equivalentes en tu país</h3>
-      <div class="horarios-int__tabla" id="tabla-horarios" role="region" aria-label="Horarios internacionales" tabindex="0"><!-- generado desde config.js --></div>
-      <p class="horarios-int__nota">Horario oficial: España peninsular. La hora de cada país se calcula automáticamente, incluido el horario de verano.</p>
-    </div>
-    <div class="encuentros__pie revelar">
-      <a class="boton" data-enlace="zoom" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Entrar por Zoom</a>
-      <small>💗 ¡Estás invitada! No te lo pierdas. · ID de reunión: <strong data-texto="zoom-id"></strong></small>
-    </div>
     <!-- Recordatorios (notificaciones push). Solo aparece cuando config.js → push.servidor está configurado. -->
     <article class="recordatorios vidrio" id="recordatorios" hidden aria-labelledby="recordatorios-titulo">
       <span class="recordatorios__icono" aria-hidden="true"><svg><use href="#i-campana"/></svg></span>
@@ -369,6 +362,15 @@
         <p class="recordatorios__estado" id="recordatorios-estado" role="status" aria-live="polite"></p>
       </div>
     </article>
+    <div class="horarios-int revelar">
+      <h3 class="horarios-int__titulo"><svg aria-hidden="true"><use href="#i-calendario"/></svg>Horarios equivalentes en tu país</h3>
+      <div class="horarios-int__tabla" id="tabla-horarios" role="region" aria-label="Horarios internacionales" tabindex="0"><!-- generado desde config.js --></div>
+      <p class="horarios-int__nota">Horario oficial: España peninsular. La hora de cada país se calcula automáticamente, incluido el horario de verano.</p>
+    </div>
+    <div class="encuentros__pie revelar">
+      <a class="boton" data-enlace="zoom" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Entrar por Zoom</a>
+      <small>💗 ¡Estás invitada! No te lo pierdas. · ID de reunión: <strong data-texto="zoom-id"></strong></small>
+    </div>
   </div>
 </section>
 
@@ -541,6 +543,6 @@
 <script src="assets/js/peticiones.js?v=19"></script>
 <script src="assets/js/sitio.js?v=22" defer></script>
 <script src="assets/js/familia.js?v=2" defer></script>
-<script src="assets/js/recordatorios.js?v=2" defer></script>
+<script src="assets/js/recordatorios.js?v=3" defer></script>
 </body>
 </html>
