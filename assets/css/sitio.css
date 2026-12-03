@@ -380,9 +380,10 @@ html.gf-abierta { overflow: hidden; }
 .gf-filtro span { margin-left: 4px; color: var(--texto-suave); font-size: .78rem; }
 .gf-filtro[aria-pressed="true"] { background: linear-gradient(135deg, #6E2A3C, #9C4A5E); color: #fff; border-color: transparent; }
 .gf-filtro[aria-pressed="true"] span { color: #F8E3E8; }
-.galeria-familia__rejilla { padding: 0 clamp(16px, 3vw, 30px) 26px; columns: 3 220px; column-gap: 12px; }
-.gf-foto { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--rosa-empolvado); break-inside: avoid; box-shadow: 0 10px 24px -16px rgba(74, 51, 43, .5); }
+.galeria-familia__rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 4px clamp(16px, 3vw, 30px) 28px; }
+.gf-foto { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: var(--rosa-empolvado); box-shadow: 0 10px 24px -16px rgba(74, 51, 43, .5), inset 0 0 0 1px rgba(212, 175, 55, .35); }
 .gf-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+@media (min-width: 601px) and (max-width: 860px) { .galeria-familia__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-foto:first-child { grid-column: span 2; aspect-ratio: 16 / 9; } }
 .gf-foto:hover img { transform: scale(1.03); }
 .gf-foto:focus-visible, .gf-filtro:focus-visible, .galeria-familia__cerrar:focus-visible, .gf-nav:focus-visible, .gf-volver:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
 .galeria-familia__visor { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 56px 64px 20px; background: rgba(36, 20, 26, .94); touch-action: pan-y; }
@@ -395,8 +396,8 @@ html.gf-abierta { overflow: hidden; }
 .gf-volver { position: absolute; top: 10px; right: 12px; background: rgba(255, 255, 255, .9); }
 @media (max-width: 600px) {
   .galeria-familia { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
-  .galeria-familia__rejilla { columns: 2 140px; column-gap: 8px; }
-  .gf-foto { margin-bottom: 8px; }
+  .galeria-familia__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gf-foto:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
   .galeria-familia__visor { padding: 56px 8px 16px; }
   .gf-nav { top: auto; bottom: 14px; transform: none; }
 }

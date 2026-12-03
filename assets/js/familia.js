@@ -72,8 +72,9 @@
   function pintarRejilla() {
     lista = fotos.filter(function (f) { return cat === 'todas' || f.categoria === cat; });
     rejilla.innerHTML = lista.map(function (f, i) {
-      return '<button type="button" class="gf-foto" data-i="' + i + '" style="aspect-ratio:' + f.ancho + '/' + f.alto + '">' +
-        '<img src="' + esc(ruta(f, true)) + '" alt="' + esc(alt(f)) + '" loading="lazy" decoding="async"></button>';
+      return '<button type="button" class="gf-foto" data-i="' + i + '">' +
+        '<img src="' + esc(ruta(f, true)) + '" alt="' + esc(alt(f)) + '" decoding="async"' +
+        (f.posicion ? ' style="object-position:' + esc(f.posicion) + '"' : '') + '></button>';
     }).join('');
   }
   function verFoto(i) {
@@ -91,6 +92,15 @@
     var b = rejilla.querySelector('[data-i="' + pos + '"]'); if (b) b.focus();
   }
 
+  // Al acercarse al botón, se adelantan las miniaturas para que la galería abra completa
+  var precargadas = false;
+  function precargar() {
+    if (precargadas) return; precargadas = true;
+    fotos.forEach(function (f) { var im = new Image(); im.src = ruta(f, true); });
+  }
+  abrirBtn.addEventListener('pointerenter', precargar);
+  abrirBtn.addEventListener('focus', precargar);
+  abrirBtn.addEventListener('touchstart', precargar, { passive: true });
   abrirBtn.addEventListener('click', function () {
     cat = 'todas'; pintarFiltros(); pintarRejilla(); visor.hidden = true;
     dlg.showModal(); document.documentElement.classList.add('gf-abierta');

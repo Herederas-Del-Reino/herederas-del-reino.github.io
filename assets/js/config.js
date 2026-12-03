@@ -167,7 +167,8 @@ window.HR_CONFIG = {
 
   /* ---------- Galería «Conoce nuestra familia» (Quiénes somos) ----------
      Fotos en assets/img/familia/ (archivo grande y su miniatura «-p»).
-     categoria: pastora | servidoras | integrantes | momentos. Una categoría sin
+     categoria: pastora | servidoras | integrantes | momentos. posicion: qué parte
+     de la foto se ve en el recuadro de la galería (para no cortar caras). Una categoría sin
      fotos no se muestra. No pongas nombres ni cargos que no estén confirmados. */
   familia: {
     categorias: [
@@ -177,15 +178,15 @@ window.HR_CONFIG = {
       { id: "momentos", nombre: "Momentos especiales" }
     ],
     fotos: [
-      { archivo: "celebracion", ancho: 1320, alto: 858, categoria: "momentos", texto: "Celebramos juntas como familia" },
-      { archivo: "mesa", ancho: 1165, alto: 950, categoria: "momentos", texto: "Un encuentro alrededor de la mesa" },
-      { archivo: "danza", ancho: 822, alto: 1400, categoria: "momentos", texto: "Danza en adoración" },
-      { archivo: "alabanza", ancho: 832, alto: 1400, categoria: "pastora", texto: "Alabando al Señor" },
-      { archivo: "trio-1", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
-      { archivo: "trio-2", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
-      { archivo: "retrato", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
-      { archivo: "adoracion-1", ancho: 824, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" },
-      { archivo: "adoracion-2", ancho: 883, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" }
+      { archivo: "celebracion", posicion: "center 62%", ancho: 1320, alto: 858, categoria: "momentos", texto: "Celebramos juntas como familia" },
+      { archivo: "mesa", posicion: "center 32%", ancho: 1165, alto: 950, categoria: "momentos", texto: "Un encuentro alrededor de la mesa" },
+      { archivo: "danza", posicion: "center 26%", ancho: 822, alto: 1400, categoria: "momentos", texto: "Danza en adoración" },
+      { archivo: "alabanza", posicion: "center 16%", ancho: 832, alto: 1400, categoria: "pastora", texto: "Alabando al Señor" },
+      { archivo: "trio-1", posicion: "center 55%", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "trio-2", posicion: "center 45%", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "retrato", posicion: "center 38%", ancho: 1254, alto: 1254, categoria: "integrantes", texto: "Herederas del Reino" },
+      { archivo: "adoracion-1", posicion: "center 12%", ancho: 824, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" },
+      { archivo: "adoracion-2", posicion: "center 18%", ancho: 883, alto: 1400, categoria: "integrantes", texto: "Un tiempo de adoración" }
     ]
   },
 
