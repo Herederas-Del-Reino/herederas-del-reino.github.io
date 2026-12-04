@@ -17,7 +17,7 @@ const MAX_RECURSOS = 180;
 const ESENCIALES = [
   '/offline.html',
   '/assets/app/app.css?v=3',
-  '/assets/app/app.js?v=3',
+  '/assets/app/app.js?v=4',
   '/assets/app/offline.js',
   '/assets/app/iconos/icono-192.png',
   '/assets/img/logo-oficial.webp',
@@ -27,8 +27,9 @@ const FUENTES = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_PAGINAS).then((c) => c.addAll(ESENCIALES)));
-  // No se activa solo: la página pregunta antes (aviso «Actualizar»),
-  // salvo en la primera instalación, que no tiene versión anterior.
+  // Se activa enseguida: así los recordatorios (push) funcionan aunque nadie toque
+  // «Actualizar». La página no se recarga sola (solo si la persona pulsó «Actualizar»).
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {

@@ -100,6 +100,11 @@
     // En el navegador no se pregunta nada: la versión nueva se activa sola
     // y se verá en la próxima página. El aviso solo existe en la app instalada.
     if (!enApp) { trabajador.postMessage('ACTUALIZAR'); return; }
+    // El service worker nuevo se activa solo: si ya lo hizo, no hace falta preguntar
+    if (trabajador.state === 'activating' || trabajador.state === 'activated') return;
+    trabajador.addEventListener('statechange', function () {
+      if (trabajador.state === 'activated' && !actualizando) ocultarAviso('hr-aviso-version');
+    });
     var a = mostrarAviso('<span>Hay una versión nueva de la app.</span><button type="button">Actualizar</button>', 'hr-aviso-version');
     a.querySelector('button').addEventListener('click', function () {
       actualizando = true; this.disabled = true; this.textContent = 'Actualizando…';

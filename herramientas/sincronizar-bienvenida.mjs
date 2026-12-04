@@ -58,7 +58,7 @@ reemplazar('</head>', `<!-- App Herederas del Reino (agregado por herramientas/s
 <meta name="apple-mobile-web-app-title" content="Herederas">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="/assets/app/app.css?v=3">
-<script src="/assets/app/app.js?v=3"></script>
+<script src="/assets/app/app.js?v=4"></script>
 </head>`, '</head>');
 html = html.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n<!-- Copia de Herederas-Del-Reino/bienvenida (${version}). No editar aquí: editar el repositorio bienvenida y volver a sincronizar. -->`);
 writeFileSync(archivo, html);
