@@ -17,7 +17,7 @@ const MAX_RECURSOS = 180;
 const ESENCIALES = [
   '/offline.html',
   '/assets/app/app.css?v=3',
-  '/assets/app/app.js?v=4',
+  '/assets/app/app.js?v=5',
   '/assets/app/offline.js',
   '/assets/app/iconos/icono-192.png',
   '/assets/img/logo-oficial.webp',

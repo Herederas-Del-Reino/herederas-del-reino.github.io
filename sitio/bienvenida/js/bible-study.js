@@ -54,7 +54,7 @@ export function iniciarEstudio() {
     botonesPaso.forEach((b) => { b.removeAttribute('aria-current'); b.classList.add('leida'); });
     const seguir = crear('a', { clase: 'boton', href: '#promesas' }, 'Continuar hacia las promesas ', icono('i-flecha'));
     cuerpo.replaceChildren(crear('div', { clase: 'lector__final' },
-      crear('img', { src: 'assets/images/hr-insignia.webp', alt: '', width: '64', height: '58' }),
+      crear('img', { src: 'assets/images/hr-insignia.webp?v=2', alt: '', width: '64', height: '64' }),
       crear('h3', { texto: 'Has terminado tu primer estudio bíblico.' }),
       crear('p', { texto: 'Que la Palabra de Dios continúe iluminando tu caminar.' }),
       crear('div', { clase: 'botones' }, crear('button', { clase: 'boton boton--texto', type: 'button', id: 'repasar' }, 'Repasar las lecciones'), seguir)));

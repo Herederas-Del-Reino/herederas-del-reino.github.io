@@ -174,7 +174,7 @@
     var directo = !!eventoInstalar;
     invitacion = crear(
       '<aside class="hr-invitacion" role="dialog" aria-label="Instalar la app Herederas del Reino">' +
-        '<img src="/assets/app/iconos/icono-192.png" alt="" width="52" height="52">' +
+        '<img src="/assets/app/iconos/icono-192.png?v=2" alt="" width="52" height="52">' +
         '<div class="hr-invitacion__texto"><strong>Lleva Herederas del Reino contigo</strong><p>' +
           (directo ? 'Tenla en tu celular con un solo toque, como cualquier app.' : pasos()) + '</p></div>' +
         (directo ? '<button type="button" class="hr-invitacion__instalar">Instalar app</button>' : '') +
@@ -202,7 +202,7 @@
     var ver = puedeOfrecer && !yaInstalada && !invitacion && !heroVisible;
     if (ver && !botonMini) {
       botonMini = crear('<button type="button" class="hr-instalar-mini" aria-label="Instalar la app Herederas del Reino">' +
-        '<img src="/assets/app/iconos/icono-192.png" alt="" width="26" height="26"><span>Instalar app</span></button>');
+        '<img src="/assets/app/iconos/icono-192.png?v=2" alt="" width="26" height="26"><span>Instalar app</span></button>');
       botonMini.addEventListener('click', instalar);
       document.body.appendChild(botonMini);
     }
